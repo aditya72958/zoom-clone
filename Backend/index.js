@@ -2,14 +2,11 @@ import express from "express";
 import userRouter from "./routes/user.routes.js";
 import meetingRouter from "./routes/meeting.routes.js";
 import connection from "./config/db.js";
-import { registerUser } from "./controllers/user.controller.js";
 const app = express();
 
 app.use(express.json())
-app.use("/users",userRouter);
+app.use("/user",userRouter);
 app.use("/meetings",meetingRouter);
-
-app.post("/register",registerUser)
 
 app.use("/dashboard",(req,res,next)=>{
   console.log("Dashboard of app");
