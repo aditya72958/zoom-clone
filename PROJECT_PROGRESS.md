@@ -8,6 +8,8 @@
 
 The goal is to understand real-world development workflows rather than simply copying tutorial code.
 
+---
+
 ## 2. Technology Stack
 
 ### Frontend
@@ -31,6 +33,8 @@ The goal is to understand real-world development workflows rather than simply co
 - WebRTC
 - Socket.IO
 
+---
+
 ## 3. Project Structure
 
 ```text
@@ -52,8 +56,11 @@ PROJECT_01/
 │   ├── src/
 │   └── package.json
 │
+├── .gitignore
 └── PROJECT_PROGRESS.md
 ```
+
+---
 
 ## 4. Completed Tasks
 
@@ -83,6 +90,7 @@ PROJECT_01/
 - [x] Created user routes.
 - [x] Created meeting routes.
 - [x] Implemented route-controller separation.
+- [x] Centralized user authentication routes using Express Router.
 
 ### MongoDB and Mongoose
 - [x] Created MongoDB Atlas cluster.
@@ -94,28 +102,74 @@ PROJECT_01/
 - [x] Created User Model.
 - [x] Understood Schema properties: required, unique and trim.
 
-### Registration API (Initial Implementation)
-- [x] Imported User Model into user controller.
-- [x] Created asynchronous registerUser controller.
-- [x] Implemented basic request validation.
-- [x] Implemented email existence checking using User.findOne().
-- [x] Implemented basic error handling using try/catch.
+### Backend Authentication
 
-**Note:** Registration API is not fully implemented yet. Password hashing and actual user document creation are pending.
+#### Bcrypt Integration
+- [x] Installed and configured bcrypt.
+- [x] Understood password hashing.
+- [x] Understood salt rounds.
+- [x] Tested password hashing.
+- [x] Tested password comparison using bcrypt.compare().
+- [x] Understood why asynchronous bcrypt methods are preferred.
+
+#### User Registration API
+- [x] Created asynchronous registerUser controller.
+- [x] Implemented request validation.
+- [x] Implemented email normalization.
+- [x] Checked existing email and username using User.findOne().
+- [x] Implemented password hashing using bcrypt.hash().
+- [x] Created user documents using User.create().
+- [x] Handled duplicate email and username errors.
+- [x] Handled MongoDB duplicate-key error (11000).
+- [x] Tested registration API using Thunder Client.
+
+#### User Login API
+- [x] Created asynchronous loginUser controller.
+- [x] Implemented login input validation.
+- [x] Implemented email normalization.
+- [x] Found registered users using User.findOne().
+- [x] Verified passwords using bcrypt.compare().
+- [x] Implemented generic invalid credentials response.
+- [x] Returned selected user information without exposing password hashes.
+- [x] Used appropriate HTTP status codes.
+- [x] Tested login API using Thunder Client.
+
+### Git and GitHub Workflow
+- [x] Installed and configured Git.
+- [x] Configured Git username and email.
+- [x] Created root-level .gitignore.
+- [x] Verified environment files and node_modules are ignored.
+- [x] Initialized Git repository.
+- [x] Created initial commit.
+- [x] Created GitHub repository.
+- [x] Connected local repository with GitHub remote.
+- [x] Pushed initial project to GitHub.
+- [x] Created feature branch: feature/user-authentication.
+- [x] Practiced branch switching.
+- [x] Created authentication feature commit.
+- [x] Pushed feature branch to GitHub.
+- [x] Created Pull Request #1.
+- [x] Reviewed changed files in GitHub.
+- [x] Merged Pull Request #1 into main.
+- [x] Synchronized local main branch with origin/main.
+
+---
 
 ## 5. Pending Tasks
 
 ### Backend Authentication
-- [ ] Install and configure bcrypt.
-- [ ] Understand password hashing and salt rounds.
-- [ ] Implement password hashing.
-- [ ] Complete User Registration API using User.create().
-- [ ] Handle duplicate email and username errors.
-- [ ] Implement User Login API.
-- [ ] Implement password verification using bcrypt.compare().
-- [ ] Understand and implement JWT authentication.
+
+#### JWT Authentication
+- [ ] Understand JWT architecture.
+- [ ] Understand JWT structure: Header, Payload and Signature.
+- [ ] Understand token signing and verification.
+- [ ] Research JWT expiration and security considerations.
+- [ ] Install and configure JWT library.
+- [ ] Generate JWT after successful login.
+- [ ] Return token through an appropriate authentication mechanism.
 - [ ] Create authentication middleware.
-- [ ] Implement protected routes.
+- [ ] Verify JWT in protected routes.
+- [ ] Protect user profile route.
 - [ ] Implement user profile API.
 - [ ] Implement logout and token handling.
 
@@ -140,11 +194,13 @@ PROJECT_01/
 - [ ] Handle participant connections and disconnections.
 
 ### Final Development
-- [ ] Implement testing and debugging.
+- [ ] Implement automated testing.
 - [ ] Improve error handling and security.
 - [ ] Optimize application performance.
 - [ ] Deploy frontend and backend.
 - [ ] Configure production environment variables.
+
+---
 
 ## 6. Important Technical Decisions
 
@@ -160,32 +216,57 @@ PROJECT_01/
 - Database connection is established before starting the Express server.
 - Environment variables are used for sensitive configuration.
 - Passwords must be hashed before database storage.
+- Passwords are not trimmed before hashing or comparison.
+- Email addresses are normalized before database lookup and storage.
+- MongoDB unique indexes provide database-level duplicate protection.
 - Frontend must communicate with the backend through APIs.
+- Git repository is maintained at the project root.
+- Feature branches are used for independent development.
+- GitHub Pull Requests are used to review and merge feature changes.
+
+---
 
 ## 7. Current Development Status
 
 **Current Stage:** Backend Authentication
 
-**Last Completed Topic:** Mongoose User Schema and Model, initial Registration API validation.
+**Last Completed Feature:** User Registration and Login APIs.
 
-**Current Task:** Bcrypt Integration
+**Current Task:** JWT Authentication.
 
-**Next Goal:** Complete secure User Registration API.
+**Next Goal:** Understand JWT and implement token-based authentication.
 
 **Current Backend Status:**
 - Express server running successfully.
 - MongoDB Atlas connection working.
 - User Schema and Model created.
-- Registration controller partially implemented.
+- Registration API implemented and tested.
+- Login API implemented and tested.
+- Bcrypt integration completed.
+- User routes organized using Express Router.
+- GitHub authentication feature PR merged into main.
+- Local main branch synchronized with origin/main.
+- JWT authentication not implemented yet.
+
+**Current Git Status:**
+- Main branch: Up to date with origin/main.
+- Feature branch: feature/user-authentication.
+- Latest merged feature commit: feat(auth): implement user login and organize auth routes.
+- Working tree: Clean.
+
+---
 
 ## 8. Development Rules
 
 - Implement features independently.
 - Understand concepts before writing code.
-- Follow official documentation.
+- Read official documentation before implementing new technologies.
 - Test APIs using Postman or Thunder Client.
 - Maintain clean and modular code.
 - Avoid copying complete tutorial implementations.
 - Understand errors before applying fixes.
 - Follow security best practices.
+- Use Git branches for feature development.
+- Review changes before committing.
+- Write meaningful commit messages.
 - Update PROJECT_PROGRESS.md after major milestones.
